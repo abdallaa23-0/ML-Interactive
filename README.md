@@ -28,7 +28,7 @@ The app makes no network requests. Fonts use system defaults, and all applicatio
 
 ## Publish with GitHub Pages
 
-The included GitHub Actions workflow deploys the static project when changes are pushed to `main`. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source if it is not already selected. After the first successful workflow run, the site is available at `https://<owner>.github.io/<repository>/`.
+The included GitHub Actions workflow enables GitHub Pages and deploys the static project when changes are pushed to `main`. After the first successful workflow run, the site is available at `https://<owner>.github.io/<repository>/`.
 
 ## Algorithms
 
