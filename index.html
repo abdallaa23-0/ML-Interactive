@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="description" content="An interactive, browser-based machine learning playground.">
+  <title>ModelLab — Interactive ML Playground</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="ModelLab dashboard">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>model<span class="brand-light">lab</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a class="nav-link" href="#playground" data-view="playground"><span class="nav-icon">◉</span>Playground</a>
+        <a class="nav-link" href="#algorithms" data-view="algorithms"><span class="nav-icon">⌘</span>Algorithms</a>
+        <a class="nav-link" href="#saved" data-view="saved"><span class="nav-icon">▤</span>Saved experiments<span class="nav-count" id="saved-count">0</span></a>
+        <a class="nav-link" href="#about" data-view="about"><span class="nav-icon">ⓘ</span>About</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <div class="note-icon">✳</div>
+          <strong>Learn by doing</strong>
+          <p>Every model here is trained right in your browser.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">ML</div>
+          <div><strong>My workspace</strong><small>Local session</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Dashboard</strong></div>
+        <div class="topbar-actions"><span class="local-badge"><i></i> Runs locally</span><button class="icon-button" id="help-button" title="About this project" aria-label="About this project">?</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR ML WORKBENCH</div><h1>Make learning <span class="gradient-text">visible.</span></h1><p class="lead">Build a dataset, train a model, and see what it learns — one experiment at a time.</p></div>
+          <button class="button button-primary" data-go="playground"><span>＋</span> New experiment</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-label">EXPERIMENTS RUN</div><div class="stat-value" id="stat-runs">0</div><div class="stat-foot"><span class="stat-dot teal"></span>Trained in this browser</div><span class="stat-icon">◷</span></article>
+          <article class="stat-card"><div class="stat-label">CURRENT ALGORITHM</div><div class="stat-value stat-algorithm" id="stat-algorithm">K-Nearest Neighbors</div><div class="stat-foot"><span class="stat-dot violet"></span><span id="stat-mode">Classification</span></div><span class="stat-icon">⌘</span></article>
+          <article class="stat-card"><div class="stat-label">ACTIVE DATASET</div><div class="stat-value stat-algorithm" id="stat-dataset">Two clusters</div><div class="stat-foot"><span class="stat-dot amber"></span><span id="stat-points">0 data points</span></div><span class="stat-icon">◌</span></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>Choose your first experiment</h2></div><button class="text-button" data-go="algorithms">Explore algorithms <span>→</span></button></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-quick="knn"><span class="quick-icon teal-bg">◉</span><span class="quick-title">Classify clusters</span><span class="quick-description">See how KNN separates nearby points.</span><span class="quick-arrow">↗</span></button>
+          <button class="quick-card" data-quick="tree"><span class="quick-icon violet-bg">⑂</span><span class="quick-title">Grow a decision tree</span><span class="quick-description">Explore the rules behind a classifier.</span><span class="quick-arrow">↗</span></button>
+          <button class="quick-card" data-quick="regression"><span class="quick-icon amber-bg">⌁</span><span class="quick-title">Fit a regression line</span><span class="quick-description">Predict a continuous value from data.</span><span class="quick-arrow">↗</span></button>
+        </div>
+        <div class="section-heading recent-heading"><div><div class="eyebrow">ACTIVITY</div><h2>Recent experiments</h2></div><button class="text-button" data-go="saved">View all <span>→</span></button></div>
+        <div class="recent-card" id="recent-list"></div>
+      </section>
+
+      <section class="view" id="view-playground">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>EXPERIMENT STUDIO</div><h1>Playground</h1><p class="lead">Shape your data, train a model, and inspect its predictions.</p></div><button class="button button-quiet" id="save-experiment">▣ <span>Save experiment</span></button></div>
+        <div class="playground-layout">
+          <div class="playground-main">
+            <section class="panel data-panel">
+              <div class="panel-heading"><div><div class="eyebrow">01 / YOUR DATA</div><h2>Dataset</h2></div><span class="data-summary" id="data-summary">0 points · 2 classes</span></div>
+              <div class="controls-row">
+                <label class="control-label" for="dataset-select">DATASET</label>
+                <select id="dataset-select" class="select-control">
+                  <option value="clusters">Two overlapping clusters</option>
+                  <option value="linear">Linearly separable</option>
+                  <option value="circles">Concentric circles</option>
+                  <option value="random">Random points</option>
+                  <option value="regression">Regression line</option>
+                  <option value="custom">Custom points</option>
+                </select>
+                <label class="control-label compact-label" for="point-count">POINTS</label><input id="point-count" type="number" min="10" max="300" value="100" class="number-control">
+                <button class="button button-small button-secondary" id="generate-data">↻ Generate</button>
+              </div>
+              <div class="canvas-toolbar">
+                <div class="class-picker" id="class-picker"><span class="toolbar-label">ADD CLASS</span><button class="class-choice selected" data-class="0"><i class="class-dot class-0"></i>Class 1</button><button class="class-choice" data-class="1"><i class="class-dot class-1"></i>Class 2</button><button class="class-choice" data-class="2"><i class="class-dot class-2"></i>Class 3</button></div>
+                <div class="canvas-tools"><span class="canvas-hint" id="canvas-hint">Click the plot to add a point</span><button class="text-button" id="reset-zoom">Reset view</button><button class="text-button danger-text" id="clear-data">Clear</button></div>
+              </div>
+              <div class="plot-wrap"><canvas id="plot-canvas" aria-label="Interactive data plot. Click to add points." role="img"></canvas><div class="plot-tooltip" id="plot-tooltip"></div><div class="plot-empty" id="plot-empty"><span>＋</span><strong>Your canvas is clear</strong><small>Choose a dataset or click anywhere to add your first point.</small></div></div>
+              <div class="plot-legend" id="plot-legend"></div>
+            </section>
+
+            <section class="panel model-panel">
+              <div class="panel-heading"><div><div class="eyebrow">02 / YOUR MODEL</div><h2>Configure & train</h2></div><span class="model-status" id="model-status"><i></i>Not trained</span></div>
+              <div class="model-controls">
+                <label class="field"><span>ALGORITHM</span><select id="algorithm-select" class="select-control"><option value="knn">K-Nearest Neighbors</option><option value="tree">Decision Tree</option><option value="linear">Linear Regression</option></select></label>
+                <div class="parameter-controls" id="parameter-controls"></div>
+                <label class="field split-field"><span>TEST SPLIT</span><div class="split-control"><input type="range" id="test-split" min="10" max="40" value="20"><output id="split-value">20%</output></div></label>
+                <button class="button button-primary train-button" id="train-model"><span>▶</span> Train model</button>
+              </div>
+              <div class="training-steps" id="training-steps"><span class="step-item"><i>1</i> Split data</span><span class="step-connector"></span><span class="step-item"><i>2</i> Learn patterns</span><span class="step-connector"></span><span class="step-item"><i>3</i> Test predictions</span></div>
+            </section>
+
+            <section class="panel metrics-panel">
+              <div class="panel-heading"><div><div class="eyebrow">03 / RESULTS</div><h2>Model evaluation</h2></div><span class="metric-note">Held-out test data</span></div>
+              <div id="metrics-content" class="metrics-content"><div class="empty-metrics"><span>▤</span><p>Train a model to see how it performs on data it hasn't seen before.</p></div></div>
+            </section>
+          </div>
+          <aside class="playground-aside">
+            <section class="panel learn-card"><div class="aside-header"><span class="aside-icon">✳</span><div><div class="eyebrow">LEARNING MODE</div><h2 id="explanation-title">K-Nearest Neighbors</h2></div></div><div class="explanation-body" id="explanation-body"></div><div class="training-log" id="training-log"><div class="log-heading">TRAINING JOURNAL <span>● LIVE</span></div><p>Run a model to see each step explained here.</p></div></section>
+            <section class="panel dataset-card"><div class="panel-heading"><div><div class="eyebrow">DATA OVERVIEW</div><h2>At a glance</h2></div><span class="dataset-glyph">◌</span></div><div id="dataset-overview"></div></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-algorithms">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>THE TOOLKIT</div><h1>Algorithms</h1><p class="lead">Three hands-on algorithms, implemented from scratch in JavaScript.</p></div></div>
+        <div class="algorithm-grid" id="algorithm-catalog"></div>
+      </section>
+
+      <section class="view" id="view-saved">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR WORK</div><h1>Saved experiments</h1><p class="lead">Your experiments stay in this browser, ready to pick up again.</p></div><button class="button button-primary" data-go="playground"><span>＋</span> New experiment</button></div>
+        <div class="saved-list" id="saved-list"></div>
+      </section>
+
+      <section class="view" id="view-about">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>ABOUT MODELLAB</div><h1>Understand the <span class="gradient-text">why.</span></h1><p class="lead">A small, transparent ML workbench built to make the invisible parts of machine learning easier to see.</p></div></div>
+        <div class="about-grid"><article class="panel about-card"><span class="about-symbol teal-text">01</span><h2>Real algorithms</h2><p>Predictions come from actual least-squares regression, nearest-neighbor voting, and a Gini-based decision tree—not a simulation.</p></article><article class="panel about-card"><span class="about-symbol violet-text">02</span><h2>Honest evaluation</h2><p>Every run holds out a test set. Accuracy and regression errors are computed from predictions on those unseen examples.</p></article><article class="panel about-card"><span class="about-symbol amber-text">03</span><h2>Private by design</h2><p>Everything runs locally in your browser. Datasets and saved experiments are stored only in this browser's Local Storage.</p></article></div>
+        <section class="panel about-limitations"><div class="eyebrow">A NOTE ON LIMITATIONS</div><h2>Learning tools, not production models</h2><p>This playground uses small 2D datasets and straightforward implementations so the mechanics stay visible. The decision tree uses axis-aligned splits and a greedy Gini-impurity reduction; it does not prune, handle missing values, or guarantee a globally optimal tree. Evaluation on tiny datasets can vary between runs. Browser storage can be cleared by your browser, so export important work separately.</p></section>
+      </section>
+      <footer class="footer"><span>MODELLAB <span class="footer-sep">/</span> A LOCAL MACHINE LEARNING PLAYGROUND</span><span>Built for curious minds <span class="footer-star">✳</span></span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <dialog class="name-dialog" id="name-dialog"><form method="dialog" id="save-form"><button type="button" class="dialog-close" id="close-dialog" aria-label="Close">×</button><div class="eyebrow">KEEP THIS RUN</div><h2>Save your experiment</h2><p>Give this setup a name so you can come back to it later.</p><label for="experiment-name">EXPERIMENT NAME</label><input id="experiment-name" maxlength="60" placeholder="e.g. Circle boundary with KNN" required><div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-save">Cancel</button><button class="button button-primary" type="submit">Save experiment</button></div></form></dialog>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

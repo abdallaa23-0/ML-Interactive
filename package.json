@@ -1,0 +1,8 @@
+{
+  "name": "modellab-interactive-ml-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
